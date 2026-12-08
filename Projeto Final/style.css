@@ -80,12 +80,17 @@ p {
 
 /* ===== Lista de cantores ===== */
 ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 1.5rem 2.5rem;
   margin: 0;
-  padding-left: 2.5rem;
+  padding: 0;
 }
 
 ol li {
-  margin-top: 1.5rem;
+  list-style-position: inside;
+  margin-top: 0.5rem;
   font-family: var(--fonte-titulo);
   font-size: 1.35rem;
   font-weight: 700;
@@ -94,6 +99,22 @@ ol li {
 ol li::marker {
   color: var(--verde);
   font-weight: 900;
+}
+
+/* Itens clicáveis (o JavaScript mostra/esconde a foto) */
+ol li {
+  cursor: pointer;
+}
+
+ol li:focus-visible {
+  outline: 3px solid var(--amarelo);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+/* Sem isso, o display:block abaixo anularia o atributo hidden */
+ol img[hidden] {
+  display: none;
 }
 
 /* Fotos dos cantores */
@@ -153,7 +174,7 @@ footer p {
   }
 
   ol {
-    padding-left: 1.75rem;
+    gap: 1rem 1.5rem;
   }
 
   ol img {
